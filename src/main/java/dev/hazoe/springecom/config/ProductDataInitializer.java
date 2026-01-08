@@ -44,7 +44,10 @@ public class ProductDataInitializer implements CommandLineRunner {
                 "Laptop",
                 LocalDate.now(),
                 true,
-                15
+                15,
+                null,
+                null,
+                null
         );
     }
 
@@ -58,7 +61,10 @@ public class ProductDataInitializer implements CommandLineRunner {
                 "Smartphone",
                 LocalDate.now(),
                 true,
-                30
+                30,
+                null,
+                null,
+                null
         );
     }
 
@@ -72,7 +78,10 @@ public class ProductDataInitializer implements CommandLineRunner {
                 "Smartphone",
                 LocalDate.now(),
                 true,
-                25
+                25,
+                null,
+                null,
+                null
         );
     }
 
@@ -86,7 +95,10 @@ public class ProductDataInitializer implements CommandLineRunner {
                 "Headphones",
                 LocalDate.now(),
                 true,
-                40
+                40,
+                null,
+                null,
+                null
         );
     }
 
@@ -100,7 +112,10 @@ public class ProductDataInitializer implements CommandLineRunner {
                 "Accessories",
                 LocalDate.now(),
                 true,
-                60
+                60,
+                null,
+                null,
+                null
         );
     }
 }

@@ -2,12 +2,11 @@ package dev.hazoe.springecom.model;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+
 @Entity
 @Data
 @NoArgsConstructor
@@ -37,6 +36,12 @@ public class Product {
     private boolean productAvailable;
 
     private int stockQuantity;
+
+    private String imageName;
+
+    private String imageType;
+
+    private byte[] imageData;
 
     public Product(Integer id) {
         this.id = id;

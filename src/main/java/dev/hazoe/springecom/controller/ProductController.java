@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -28,11 +29,20 @@ public class ProductController {
     @GetMapping("product/{id}")
     public ResponseEntity<Product> getProducts(@PathVariable int id) {
         Product product = productService.getProduct(id);
-        if(product.getId()>0){
+        if (product.getId() > 0) {
             return new ResponseEntity<>(product, HttpStatus.OK);
-        }else{
+        } else {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
 
+    }
+
+    @PostMapping("/product")
+    public ResponseEntity<Product> createProduct(
+            @RequestPart Product product,
+            @RequestPart MultipartFile image) {
+
+        Product savedProduct = productService.createProduct(product, image);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
     }
 }
