@@ -37,6 +37,17 @@ public class ProductController {
 
     }
 
+    @GetMapping("product/{id}/image")
+    public ResponseEntity<byte[]> getProductImage(@PathVariable int id) {
+        Product product = productService.getProduct(id);
+        if (product.getId() > 0) {
+            return new ResponseEntity<>(product.getImageData(), HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+    }
+
     @PostMapping("/product")
     public ResponseEntity<Product> createProduct(
             @RequestPart Product product,
