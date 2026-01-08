@@ -1,5 +1,6 @@
 package dev.hazoe.springecom.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -30,9 +31,14 @@ public class Product {
 
     private String category;
 
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy")
     private LocalDate releaseDate;
 
     private boolean productAvailable;
 
     private int stockQuantity;
+
+    public Product(Integer id) {
+        this.id = id;
+    }
 }
