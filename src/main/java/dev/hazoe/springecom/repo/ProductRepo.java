@@ -12,12 +12,11 @@ import java.util.List;
 public interface ProductRepo extends JpaRepository<Product, Integer> {
     boolean existsByName(String macBookProM3);
 
-    @Query("""
-                SELECT p FROM Product p
-                WHERE LOWER(p.name) LIKE LOWER(CONCAT('%', :keyword, '%'))
-                   OR LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%'))
-                   OR LOWER(p.brand) LIKE LOWER(CONCAT('%', :keyword, '%'))
-                   OR LOWER(p.category) LIKE LOWER(CONCAT('%', :keyword, '%'))
-            """)
+    @Query(value = """
+                SELECT *
+                FROM product
+                WHERE search_vector @@ plainto_tsquery(:keyword)
+            """, nativeQuery = true)
     List<Product> searchProducts(@Param("keyword") String keyword);
+
 }
