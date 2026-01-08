@@ -53,7 +53,22 @@ public class ProductController {
             @RequestPart Product product,
             @RequestPart MultipartFile image) {
 
-        Product savedProduct = productService.createProduct(product, image);
+        Product savedProduct = productService.saveProduct(product, image);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
+    }
+
+    @PutMapping("/product/{id}")
+    public ResponseEntity<Product> updateProduct(
+            @PathVariable int id,
+            @RequestPart Product product,
+            @RequestPart MultipartFile image) {
+        Product updatedProduct  = productService.updateProduct(id, product, image);
+        return ResponseEntity.ok(updatedProduct);
+    }
+
+    @DeleteMapping("product/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteProduct(@PathVariable int id) {
+        productService.deleteProduct(id);
     }
 }

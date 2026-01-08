@@ -1,6 +1,7 @@
 package dev.hazoe.springecom.service;
 
 import dev.hazoe.springecom.exception.FileStorageException;
+import dev.hazoe.springecom.exception.ResourceNotFoundException;
 import dev.hazoe.springecom.model.Product;
 import dev.hazoe.springecom.repo.ProductRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +29,16 @@ public class ProductService {
         return productRepo.findById(id).orElse(new Product(-1));
     }
 
-    public Product createProduct(Product product, MultipartFile image) {
+    public Product saveProduct(Product product, MultipartFile image) {
+        processImage(product, image);
+        return productRepo.save(product);
+    }
+
+    private static void processImage(Product product, MultipartFile image) {
+        if (image == null || image.isEmpty()) {
+            return;
+        }
+
         product.setImageName(image.getOriginalFilename());
         product.setImageType(image.getContentType());
         try {
@@ -36,6 +46,33 @@ public class ProductService {
         } catch (IOException e) {
             throw new FileStorageException("Cannot store image", e);
         }
-        return productRepo.save(product);
+    }
+
+    //optimize with hibernate > existsById and deleteById
+    public void deleteProduct(int id) {
+        Product product = productRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("product not found"));
+        //check cascade
+        productRepo.delete(product);
+    }
+
+    public Product updateProduct(int id, Product product, MultipartFile image) {
+        Product existing = productRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("product not found"));
+
+        //not reuse save, allow to update permitted properties
+        applyUpdates(product, existing);
+
+        processImage(existing, image);
+        return productRepo.save(existing);
+    }
+
+    private static void applyUpdates(Product product, Product existing) {
+        existing.setName(product.getName());
+        existing.setDescription(product.getDescription());
+        existing.setBrand(product.getBrand());
+        existing.setCategory(product.getCategory());
+        existing.setPrice(product.getPrice());
+        existing.setReleaseDate(product.getReleaseDate());
+        existing.setStockQuantity(product.getStockQuantity());
+        existing.setProductAvailable(product.isProductAvailable());
     }
 }
