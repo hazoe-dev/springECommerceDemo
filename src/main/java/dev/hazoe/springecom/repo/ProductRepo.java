@@ -13,9 +13,10 @@ public interface ProductRepo extends JpaRepository<Product, Integer> {
     boolean existsByName(String macBookProM3);
 
     @Query(value = """
-                SELECT *
+                SELECT *, ts_rank(search_vector, plainto_tsquery('english', :keyword)) AS rank
                 FROM product
-                WHERE search_vector @@ plainto_tsquery(:keyword)
+                WHERE search_vector @@ plainto_tsquery('english', :keyword)
+                ORDER BY rank DESC
             """, nativeQuery = true)
     List<Product> searchProducts(@Param("keyword") String keyword);
 
