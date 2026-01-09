@@ -1,6 +1,7 @@
 package dev.hazoe.springecom.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Digits;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -24,6 +25,7 @@ public class Product {
 
     private String brand;
 
+    @Digits(fraction = 17, integer = 2)
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
