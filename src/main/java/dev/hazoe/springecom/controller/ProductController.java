@@ -61,7 +61,7 @@ public class ProductController {
     public ResponseEntity<Product> updateProduct(
             @PathVariable int id,
             @RequestPart Product product,
-            @RequestPart MultipartFile image) {
+            @RequestPart(required = false) MultipartFile image) {
         Product updatedProduct  = productService.updateProduct(id, product, image);
         return ResponseEntity.ok(updatedProduct);
     }
