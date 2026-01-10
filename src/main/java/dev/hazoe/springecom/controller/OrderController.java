@@ -22,7 +22,7 @@ public class OrderController {
 
     @PostMapping("orders/place")
     public ResponseEntity<OrderResponse> placeOrder(@RequestBody OrderRequest orderRequest) {
-        OrderResponse orderResponse =  service.createOrder(orderRequest);
+        OrderResponse orderResponse =  service.placeOrder(orderRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(orderResponse);
     }
 
