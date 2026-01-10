@@ -25,7 +25,7 @@ public class Product {
 
     private String brand;
 
-    @Digits(fraction = 17, integer = 2)
+    @Digits(integer = 17, fraction = 2)
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
