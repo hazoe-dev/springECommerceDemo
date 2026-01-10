@@ -15,7 +15,7 @@ public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;   // use Integer, not int
+    private Long id;
 
     @Column(nullable = false, unique = true)
     private String name;
@@ -43,7 +43,7 @@ public class Product {
 
     private byte[] imageData;
 
-    public Product(Integer id) {
+    public Product(Long id) {
         this.id = id;
     }
 }

@@ -20,7 +20,7 @@ public class OrderItem {
     // logic:: id != null ? id.hashCode() : 0 -> breaks HashSet/HashMap if entity inserted before persisting
     //                                          ->this case is low for OrderItem
     @EqualsAndHashCode.Include
-    private Integer id;
+    private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     private Order order;

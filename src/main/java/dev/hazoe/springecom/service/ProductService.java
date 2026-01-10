@@ -26,8 +26,8 @@ public class ProductService {
         return productRepo.findAll();
     }
 
-    public Product getProduct(int id) {
-        return productRepo.findById(id).orElse(new Product(-1));
+    public Product getProduct(long id) {
+        return productRepo.findById(id).orElse(new Product(-1l));
     }
 
     public Product saveProduct(Product product, MultipartFile image) {
@@ -50,13 +50,13 @@ public class ProductService {
     }
 
     //optimize with hibernate > existsById and deleteById
-    public void deleteProduct(int id) {
+    public void deleteProduct(long id) {
         Product product = productRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("product not found"));
         //check cascade
         productRepo.delete(product);
     }
 
-    public Product updateProduct(int id, Product product, MultipartFile image) {
+    public Product updateProduct(long id, Product product, MultipartFile image) {
         Product existing = productRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("product not found"));
 
         //not reuse save, allow to update permitted properties

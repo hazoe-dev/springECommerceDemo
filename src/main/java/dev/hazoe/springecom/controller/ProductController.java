@@ -27,7 +27,7 @@ public class ProductController {
     }
 
     @GetMapping("product/{id}")
-    public ResponseEntity<Product> getProducts(@PathVariable int id) {
+    public ResponseEntity<Product> getProducts(@PathVariable long id) {
         Product product = productService.getProduct(id);
         if (product.getId() > 0) {
             return new ResponseEntity<>(product, HttpStatus.OK);
@@ -38,7 +38,7 @@ public class ProductController {
     }
 
     @GetMapping("product/{id}/image")
-    public ResponseEntity<byte[]> getProductImage(@PathVariable int id) {
+    public ResponseEntity<byte[]> getProductImage(@PathVariable long id) {
         Product product = productService.getProduct(id);
         if (product.getId() > 0) {
             return new ResponseEntity<>(product.getImageData(), HttpStatus.OK);
@@ -59,7 +59,7 @@ public class ProductController {
 
     @PutMapping("/product/{id}")
     public ResponseEntity<Product> updateProduct(
-            @PathVariable int id,
+            @PathVariable long id,
             @RequestPart Product product,
             @RequestPart(required = false) MultipartFile image) {
         Product updatedProduct  = productService.updateProduct(id, product, image);
@@ -68,7 +68,7 @@ public class ProductController {
 
     @DeleteMapping("product/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteProduct(@PathVariable int id) {
+    public void deleteProduct(@PathVariable long id) {
         productService.deleteProduct(id);
     }
 

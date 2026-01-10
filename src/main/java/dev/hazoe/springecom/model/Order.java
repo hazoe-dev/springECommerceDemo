@@ -17,7 +17,7 @@ public class Order {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     @Column(unique = true)
     private String orderId;
@@ -29,6 +29,11 @@ public class Order {
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     private List<OrderItem> orderItems = new ArrayList<>();
+
+    public void addOrderItem(OrderItem item) {
+        orderItems.add(item);   // keeps Java object graph consistent
+        item.setOrder(this);    // updates owning side (what JPA cares about)
+    }
 
     @Override
     public boolean equals(Object o) {
