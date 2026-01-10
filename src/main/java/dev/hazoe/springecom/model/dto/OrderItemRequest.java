@@ -1,7 +1,7 @@
 package dev.hazoe.springecom.model.dto;
 
 public record OrderItemRequest(
-        int productId,
+        long productId,
         int quantity
 ) {
 }
