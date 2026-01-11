@@ -27,7 +27,8 @@ public class ProductService {
     }
 
     public Product getProduct(long id) {
-        return productRepo.findById(id).orElse(new Product(-1l));
+        return productRepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
     }
 
     public Product saveProduct(Product product, MultipartFile image) {

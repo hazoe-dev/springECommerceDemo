@@ -43,7 +43,4 @@ public class Product {
 
     private byte[] imageData;
 
-    public Product(Long id) {
-        this.id = id;
-    }
 }

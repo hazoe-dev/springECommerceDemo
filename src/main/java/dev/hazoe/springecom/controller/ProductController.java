@@ -29,23 +29,14 @@ public class ProductController {
     @GetMapping("product/{id}")
     public ResponseEntity<Product> getProducts(@PathVariable long id) {
         Product product = productService.getProduct(id);
-        if (product.getId() > 0) {
-            return new ResponseEntity<>(product, HttpStatus.OK);
-        } else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+        return ResponseEntity.ok(product);
 
     }
 
     @GetMapping("product/{id}/image")
     public ResponseEntity<byte[]> getProductImage(@PathVariable long id) {
         Product product = productService.getProduct(id);
-        if (product.getId() > 0) {
-            return new ResponseEntity<>(product.getImageData(), HttpStatus.OK);
-        } else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-
+        return ResponseEntity.ok(product.getImageData());
     }
 
     @PostMapping("/product")
