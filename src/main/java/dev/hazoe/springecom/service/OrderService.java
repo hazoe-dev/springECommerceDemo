@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -71,7 +72,23 @@ public class OrderService {
 
         Order savedOrder = orderRepo.save(order);
 
-        List<OrderItemResponse> itemResponseList = savedOrder.getOrderItems()
+        return getOrderResponse(savedOrder);
+    }
+
+    public List<OrderResponse> getAllOrders() {
+        List<OrderResponse> orderResponses = new ArrayList<>();
+
+        List<Order> orders = orderRepo.findAll();
+        for (Order order : orders) {
+            OrderResponse orderResponse = getOrderResponse(order);
+            orderResponses.add(orderResponse);
+        }
+
+        return orderResponses;
+    }
+
+    private OrderResponse getOrderResponse(Order order) {
+        List<OrderItemResponse> itemResponseList = order.getOrderItems()
                 .stream()
                 .map(orderItem -> new OrderItemResponse(
                         orderItem.getProduct().getName(),
@@ -79,18 +96,13 @@ public class OrderService {
                         orderItem.getTotalPrice()
                 ))
                 .toList();
-
         return new OrderResponse(
-                savedOrder.getOrderId(),
-                savedOrder.getCustomerName(),
-                savedOrder.getEmail(),
-                savedOrder.getStatus(),
-                savedOrder.getOrderDate(),
+                order.getOrderId(),
+                order.getCustomerName(),
+                order.getEmail(),
+                order.getStatus(),
+                order.getOrderDate(),
                 itemResponseList
         );
-    }
-
-    public List<OrderResponse> getAllOrders() {
-        return List.of();
     }
 }
