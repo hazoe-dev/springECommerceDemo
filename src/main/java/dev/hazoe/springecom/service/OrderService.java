@@ -16,7 +16,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -76,18 +75,14 @@ public class OrderService {
     }
 
     public List<OrderResponse> getAllOrders() {
-        List<OrderResponse> orderResponses = new ArrayList<>();
-
-        List<Order> orders = orderRepo.findAll();
-        for (Order order : orders) {
-            OrderResponse orderResponse = getOrderResponse(order);
-            orderResponses.add(orderResponse);
-        }
-
-        return orderResponses;
+        return orderRepo.findAll()
+                .stream()
+                .map(this::getOrderResponse)
+                .toList();
     }
 
     private OrderResponse getOrderResponse(Order order) {
+        //N+1 queries problem can happen by order.getOrderItems()
         List<OrderItemResponse> itemResponseList = order.getOrderItems()
                 .stream()
                 .map(orderItem -> new OrderItemResponse(
