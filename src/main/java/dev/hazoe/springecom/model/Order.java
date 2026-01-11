@@ -27,6 +27,7 @@ public class Order {
     private String status;
     private LocalDate orderDate;
 
+    //Default fetch is Lazy, risk for N+1 query problem
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     private List<OrderItem> orderItems = new ArrayList<>();
 

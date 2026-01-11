@@ -75,7 +75,7 @@ public class OrderService {
     }
 
     public List<OrderResponse> getAllOrders() {
-        return orderRepo.findAll()
+        return orderRepo.findAllWithItems()
                 .stream()
                 .map(this::getOrderResponse)
                 .toList();
