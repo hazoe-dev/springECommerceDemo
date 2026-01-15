@@ -5,6 +5,7 @@ import dev.hazoe.springecom.exception.ResourceNotFoundException;
 import dev.hazoe.springecom.model.Product;
 import dev.hazoe.springecom.dao.ProductRepo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -31,6 +32,7 @@ public class ProductService {
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     public Product saveProduct(Product product, MultipartFile image) {
         processImage(product, image);
         return productRepo.save(product);
@@ -51,12 +53,14 @@ public class ProductService {
     }
 
     //optimize with hibernate > existsById and deleteById
+    @PreAuthorize("hasRole('ADMIN')")
     public void deleteProduct(long id) {
         Product product = productRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("product not found"));
         //check cascade
         productRepo.delete(product);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     public Product updateProduct(long id, Product product, MultipartFile image) {
         Product existing = productRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("product not found"));
 

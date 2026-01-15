@@ -12,6 +12,7 @@ import dev.hazoe.springecom.model.dto.OrderResponse;
 import dev.hazoe.springecom.dao.OrderRepo;
 import dev.hazoe.springecom.dao.ProductRepo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,6 +33,7 @@ public class OrderService {
 
     //All operations succeed → commit
     //Any exception → rollback everything
+    @PreAuthorize("isAuthenticated()")
     @Transactional
     public OrderResponse placeOrder(OrderRequest request) {
         Order order = new Order();
@@ -74,6 +76,7 @@ public class OrderService {
         return getOrderResponse(savedOrder);
     }
 
+    @PreAuthorize("hasAnyRole('USER','ADMIN')")
     public List<OrderResponse> getAllOrders() {
         return orderRepo.findAllWithItems()
                 .stream()
