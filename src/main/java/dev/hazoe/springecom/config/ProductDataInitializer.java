@@ -1,7 +1,7 @@
 package dev.hazoe.springecom.config;
 
 import dev.hazoe.springecom.model.Product;
-import dev.hazoe.springecom.repo.ProductRepo;
+import dev.hazoe.springecom.dao.ProductRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;

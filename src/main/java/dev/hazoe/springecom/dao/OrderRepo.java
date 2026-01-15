@@ -1,4 +1,4 @@
-package dev.hazoe.springecom.repo;
+package dev.hazoe.springecom.dao;
 
 import dev.hazoe.springecom.model.Order;
 import org.springframework.data.jpa.repository.JpaRepository;

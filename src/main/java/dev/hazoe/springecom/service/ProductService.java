@@ -3,7 +3,7 @@ package dev.hazoe.springecom.service;
 import dev.hazoe.springecom.exception.FileStorageException;
 import dev.hazoe.springecom.exception.ResourceNotFoundException;
 import dev.hazoe.springecom.model.Product;
-import dev.hazoe.springecom.repo.ProductRepo;
+import dev.hazoe.springecom.dao.ProductRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
